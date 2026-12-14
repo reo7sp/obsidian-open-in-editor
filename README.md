@@ -1,5 +1,7 @@
 # Open Links in Editor (Obsidian Plugin)
 
+**Local fork.** This build resolves absolute Markdown links in Live Preview, including table cells, and reports errors from the system file opener. Install the [release files](https://github.com/reo7sp/obsidian-open-in-editor/releases/latest) in `.obsidian/plugins/open-links-in-editor-oleg-local/`. Disable the upstream plugin before enabling this build.
+
 Make `file://` links, `#L` line-number jumps, inline code paths, and web links clickable across Obsidian notes and third-party plugin views (such as [Claudian](https://github.com/YishenTu/claudian)).
 
 ![Clicking an inline code path ending in :90 in Obsidian opens links.test.js at line 90 in VS Code](docs/demo.gif)
