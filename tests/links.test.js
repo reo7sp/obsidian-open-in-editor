@@ -219,3 +219,21 @@ test("Reading view prefers the original absolute data-href over rewritten href",
   assert.equal(result.target.filePath, "/missing/file.md");
   assert.equal(result.target.exists, false);
 });
+
+test("detaching restores only the window.open handler installed by this plugin", () => {
+  const Plugin = require("../main.js");
+  const plugin = new Plugin();
+  plugin.windowCleanups = new Map();
+  const original = () => {};
+  const win = { open: original, document: new EventTarget() };
+  plugin.attachToWindow(win);
+  assert.notEqual(win.open, original);
+  plugin.detachFromWindow(win);
+  assert.equal(win.open, original);
+  plugin.attachToWindow(win);
+  const other = () => {};
+  win.open = other;
+  plugin.onunload();
+  assert.equal(win.open, other);
+  assert.equal(plugin.windowCleanups.size, 0);
+});

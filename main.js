@@ -929,7 +929,7 @@ class OpenInEditorPlugin extends Plugin {
     // Intercept Live Preview Cmd/Ctrl+Click (CodeMirror opens external URLs via window.open).
     const originalWindowOpen = win.open;
     const plugin = this;
-    win.open = function patchedOpen(url, ...rest) {
+    const patchedOpen = function patchedOpen(url, ...rest) {
       if (typeof url === "string") {
         const target = resolveTarget(url, plugin.app);
         if (target && (target.kind === "file" || target.kind === "scheme")) {
@@ -948,6 +948,8 @@ class OpenInEditorPlugin extends Plugin {
       }
       return originalWindowOpen.call(this, url, ...rest);
     };
+
+    win.open = patchedOpen;
 
     doc.addEventListener("mousedown", onMouseDown, true);
     doc.addEventListener("mouseover", onMouseOver, true);
